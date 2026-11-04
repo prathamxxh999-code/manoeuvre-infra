@@ -1,6 +1,6 @@
 # Manoeuvre Infra — website source
 
-Complete source for the Manoeuvre Infra website. Last updated 31 October 2026.
+Complete source for the Manoeuvre Infra website. Last updated 4 November 2026.
 Source revision: 1cea2bebce06585cf23ca41b92903ae4a3984e3f.
 
 ## Run locally
@@ -81,13 +81,29 @@ It does not require a GitHub connection or the original hosting account to run.
 The root `vercel.json` sets the build command to `npm run build` and the output
 directory to `dist`, using the Other framework preset.
 
-For the existing `manoeuvre-infra` Vercel project, connect the Git repository
-`prathamxxh999-code/manoeuvre-infra`, use the repository root as the Root Directory,
-and use `main` as the production branch. Deploy the latest commit from that branch
-to update `https://manoeuvre-infra.vercel.app`. Redeploying an older deployment
-without selecting the latest source can preserve the older project figures.
+The `.github/workflows/deploy-vercel.yml` workflow deploys every push to `main`
+to the existing `manoeuvre-infra` project in the IDSSPL Vercel team. It uses
+GitHub Actions because the repository owner and the Vercel account's linked
+GitHub login are different. The public URL remains
+`https://manoeuvre-infra.vercel.app`.
+
+One-time setup: add a Vercel access token as the encrypted GitHub repository
+secret `VERCEL_TOKEN` under Settings > Secrets and variables > Actions. Scope
+the token to the Manoeuvre Infra project when available, or the IDSSPL team.
+Never commit the token to this repository. Renew the secret when its token
+expires. The team and project IDs in the workflow are identifiers, not credentials.
+
+Push source changes to `main`, then open Actions > Deploy to Vercel to see the
+build and deployment. The workflow pulls production settings, builds once,
+and publishes the built website to production. A failed build stops deployment.
+You can also use Run workflow on `main` to deploy the current commit manually.
+
+Native Vercel Git deployment is disabled in `vercel.json` so GitHub Actions is
+the only deployment trigger. If switching back to Vercel's native Git integration,
+remove the workflow and enable `git.deploymentEnabled` together.
 
 The corrected Leaf project figures are **18 acres** and **7.5 lakh sq ft**.
 Confirm them on `/projects` after production deployment.
 
 Configuration reference: https://vercel.com/docs/project-configuration/vercel-json
+GitHub Actions reference: https://vercel.com/kb/guide/how-can-i-use-github-actions-with-vercel

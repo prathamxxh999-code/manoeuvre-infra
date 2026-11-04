@@ -1,6 +1,7 @@
 {
   "source_revision": "1cea2bebce06585cf23ca41b92903ae4a3984e3f",
   "files": {
+    ".github/workflows/deploy-vercel.yml": "f25d2f24c5821f3d136fdd9c95edcbc89a4569d8ad3becc93ba0f11f1c899569",
     ".gitignore": "766935b412636d5e120a701f50d7c13b23a9f3348f932718a1ad50681ca3b770",
     "build.mjs": "af866e92cd3c2338e8b8c3d43bdba9077b2655b9e8f2c8edc97641a6d8216f28",
     "dist/about/index.html": "0c9c103007404eb612085b1db84d90d083b69d72160fef75691f23fba79f85ac",
@@ -108,7 +109,7 @@
     "dist/vendor/three.core.js": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
     "dist/vendor/three.module.js": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
     "package.json": "ce43c1cafdff7b75f8c4396c9449a1fa991f9b9e20ae4c952696124e0cd81381",
-    "README.md": "1225ce5da66bb80c99cc27db515252b7e547fd040929cb9d6e53e88302120e87",
+    "README.md": "40c9a8829bb3c985f11589a19f2ba42edb437a578f702021cfe4e192b1125f11",
     "scripts/serve.mjs": "bf5c4162d07d68bf81807a8f27e9b4a6d4c2efae895b823f7c72aac244387e3e",
     "src/app.js": "2e1b8319aa70af888106b5a781830a36b41ed3796745295358c7b9fb6e2b1f4d",
     "src/data.mjs": "af3aa04095bb2a8969712e691c63e6be9ed85b1ea33eea8d641fac91778216d7",
@@ -117,6 +118,6 @@
     "src/templates.mjs": "f56eda9fecb56af5f9300b39cf02b5ee79d75b3957a04429dfe12434f6013a97",
     "src/v2.css": "bd1e561bce7bc4bf2538d1d9a6621ec7754df2def1e6c0543b085df7083f8742",
     "src/v2.js": "82b1f02f2b87246eea0cc908e018b75980d4125b69763b6ad6c7787cc8fabcbe",
-    "vercel.json": "7ee8a63db4ed2b310f50f9ec09d947e1cbdf1235c05aa79ca459061ee3989af8"
+    "vercel.json": "d48a2621667f362afe21a9317a42b72d69f8bcbec0fe50a84be968dbb72efcdf"
   }
 }
