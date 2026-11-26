@@ -42,23 +42,26 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Check contact form delivery
+        run: node --test
+
       - name: Install Vercel CLI
         run: npm install --global vercel@65.11.0
 
       - name: Load production project settings
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+        run: vercel pull --yes --environment=production
 
       - name: Build production website
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: vercel build --prod --token="$VERCEL_TOKEN"
+        run: vercel build --prod
 
       - name: Publish production website
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: vercel deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN"
+        run: vercel deploy --prebuilt --prod --yes
 
       - name: Record deployment
         run: |

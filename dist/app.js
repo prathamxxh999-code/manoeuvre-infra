@@ -100,12 +100,3 @@ document.querySelector('.lightbox-close')?.addEventListener('click',()=>lightbox
 lightbox?.addEventListener('click',event=>{if(event.target===lightbox)lightbox.close();});
 
 document.querySelectorAll('[data-copy-email]').forEach(btn=>btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(btn.dataset.copyEmail);btn.textContent='Email address copied';setTimeout(()=>btn.textContent='Copy email address',2500);}catch{btn.textContent='Select the email address above to copy';}}));
-document.getElementById('contact-form')?.addEventListener('submit',event=>{
-  event.preventDefault();const form=event.currentTarget;const data=new FormData(form);const status=document.getElementById('form-status');
-  const name=String(data.get('name')||'').trim(),email=String(data.get('email')||'').trim(),message=String(data.get('message')||'').trim(),phone=String(data.get('phone')||'').trim(),enquiry=String(data.get('enquiry')||'Project enquiry');
-  if(!name||!email||!message){status.textContent='Please enter your name, email address and message.';form.elements[!name?'name':!email?'email':'message'].focus();return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent='Please enter a valid email address.';form.elements.email.focus();return;}
-  const subject=encodeURIComponent(`${enquiry} from ${name}`);const body=encodeURIComponent(`Name: ${name}\nEmail: ${email}${phone?`\nPhone: ${phone}`:''}\nEnquiry: ${enquiry}\n\n${message}`);
-  status.textContent='Opening your email app. Send the prepared message there to complete your enquiry.';
-  location.href=`mailto:Manoeuvreinfra258@gmail.com?subject=${subject}&body=${body}`;
-});

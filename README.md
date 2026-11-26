@@ -1,6 +1,6 @@
 # Manoeuvre Infra — website source
 
-Complete source for the Manoeuvre Infra website. Last updated 4 November 2026.
+Complete source for the Manoeuvre Infra website. Last updated 26 November 2026.
 Source revision: 1cea2bebce06585cf23ca41b92903ae4a3984e3f.
 
 ## Run locally
@@ -53,8 +53,17 @@ delete the entire `dist` directory before building.
 - Home, About, Projects, Safety, Track record and Contact are individual pages.
 - Projects show their details inside cards. Old project detail URLs redirect to
   the corresponding project card on the Projects page.
-- The contact form opens a composed message in the visitor's email app. It does
-  not submit to an email backend or database.
+- The contact form submits directly through FormSubmit to
+  `Manoeuvreinfra258@gmail.com`. Activate the form once using the confirmation
+  email sent to that inbox before accepting customer enquiries. No mailbox
+  password or API secret is stored in the source. Submission emails use the
+  visitor's email as Reply-To.
+- `src/contact.js` handles validation, a spam honeypot, submission feedback,
+  duplicate-submit prevention and timeouts. Failed requests preserve the form.
+  Native POST is available if JavaScript is disabled. Run `node --test` to
+  check contact-delivery behavior without sending any email.
+- FormSubmit processes the submitted contact details; its documented retention
+  for submissions is 30 days: https://formsubmit.co/help
 - Google Fonts are loaded online; system font fallbacks are included in the CSS.
 - Project/company images include original supplied assets, developer imagery and
   generated illustrative artwork. Existing attribution and alt text are retained.
