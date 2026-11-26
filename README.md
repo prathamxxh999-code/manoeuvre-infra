@@ -54,7 +54,7 @@ delete the entire `dist` directory before building.
 - Projects show their details inside cards. Old project detail URLs redirect to
   the corresponding project card on the Projects page.
 - The contact form submits directly through FormSubmit to
-  `Manoeuvreinfra258@gmail.com`. Activate the form once using the confirmation
+  `manoeuvreinfra@gmail.com`. Activate the form once using the confirmation
   email sent to that inbox before accepting customer enquiries. No mailbox
   password or API secret is stored in the source. Submission emails use the
   visitor's email as Reply-To.

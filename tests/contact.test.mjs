@@ -16,7 +16,7 @@ test('requires valid contact fields and rejects spam before delivery', async () 
 test('routes to the fixed inbox and sets reply-to to the enquirer', async () => {
   await sendEnquiry({ ...enquiry, email: ' visitor@example.com ', recipient: 'other@example.com' }, {
     fetchImpl: async (url, options) => {
-      assert.equal(url, 'https://formsubmit.co/ajax/Manoeuvreinfra258@gmail.com');
+      assert.equal(url, 'https://formsubmit.co/ajax/manoeuvreinfra@gmail.com');
       assert.equal(options.method, 'POST');
       const payload = JSON.parse(options.body);
       assert.equal(payload._replyto, 'visitor@example.com');

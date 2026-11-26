@@ -1,4 +1,4 @@
-const endpoint = 'https://formsubmit.co/ajax/Manoeuvreinfra258@gmail.com';
+const endpoint = 'https://formsubmit.co/ajax/manoeuvreinfra@gmail.com';
 const enquiryTypes = new Set(['Project enquiry', 'Partnership', 'General enquiry']);
 
 export function validateEnquiry(values) {
@@ -79,8 +79,8 @@ export function attachContactForm(form) {
       status.focus({ preventScroll: true });
     } catch (error) {
       showStatus(error?.name === 'AbortError'
-        ? 'We couldn’t confirm your submission because the request timed out. Your details are still here. Please try again, or email Manoeuvreinfra258@gmail.com.'
-        : 'We couldn’t send your enquiry. Your details are still here. Please try again, or email Manoeuvreinfra258@gmail.com.', 'error');
+        ? 'We couldn’t confirm your submission because the request timed out. Your details are still here. Please try again, or email manoeuvreinfra@gmail.com.'
+        : 'We couldn’t send your enquiry. Your details are still here. Please try again, or email manoeuvreinfra@gmail.com.', 'error');
     } finally {
       sending = false;
       submit.disabled = false;

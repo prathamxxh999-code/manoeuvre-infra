@@ -48,7 +48,7 @@ form?.addEventListener('submit',e=>{
   const subject=encodeURIComponent(`${enquiry} from ${name}`);
   const body=encodeURIComponent(`Name: ${name}\nEmail: ${email}${phone?`\nPhone: ${phone}`:''}\nEnquiry: ${enquiry}\n\n${message}`);
   status.textContent='Opening your email app. Please send the prepared message there.';
-  window.location.href=`mailto:Manoeuvreinfra258@gmail.com?subject=${subject}&body=${body}`;
+  window.location.href=`mailto:manoeuvreinfra@gmail.com?subject=${subject}&body=${body}`;
 });
 
 if(!reduced){
