@@ -3,6 +3,7 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {"api/profile.js": {"includeFiles": "profile/*.pptx", "maxDuration": 120}},
   "git": {
     "deploymentEnabled": false
   }

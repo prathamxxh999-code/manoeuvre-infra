@@ -516,3 +516,24 @@ body{font-size:18px}
 #contact-form [aria-invalid="true"]{border-color:#a12626}
 #contact-form button[type="submit"]{padding-inline:26px;min-width:170px;justify-content:center}
 #contact-form button:disabled{opacity:.7;cursor:wait;transform:none}
+
+.profile-actions{display:flex;flex-wrap:wrap;gap:0 12px}
+.button.profile-open,.profile-modal .button{justify-content:center;padding:12px 23px;cursor:pointer}
+.about-intro .profile-open{margin-top:22px}
+.profile-footer{color:#a5e4f7;margin-top:18px;text-align:left;text-decoration:underline;text-underline-offset:5px;font-size:15px;cursor:pointer}
+body:has(.profile-modal[open]){overflow:hidden}
+.profile-modal{margin:auto;border:0;border-radius:20px;padding:0;width:min(458px,93vw);max-height:92dvh;background:white;color:var(--ink);box-shadow:0 25px 90px #04183155;overscroll-behavior:contain}
+.profile-modal::backdrop{background:#041831aa;backdrop-filter:blur(5px)}
+.profile-close{position:absolute;right:15px;top:15px;border:1px solid #ffffff60;border-radius:50%;color:white;width:38px;height:38px;font:26px/1 Arial;cursor:pointer}
+.profile-head{padding:26px 7%;background:linear-gradient(112deg,#071b32 30%,#12577b);color:white}
+.profile-head .brand-mark,.profile-head .brand-type{display:inline-block;vertical-align:middle}
+.profile-head .brand-type{margin-left:10px}
+.profile-head h2{font-size:clamp(25px,6vw,36px);margin:24px 0 7px;letter-spacing:-.05em;line-height:1.03}
+.profile-head p{margin:0;color:#bce5f5;font-size:14px}
+.profile-modal form{padding:24px 7%;display:grid;gap:14px}
+.profile-modal label{display:grid;gap:5px;font-weight:600;font-size:14px}
+.profile-modal input:not([hidden]){border:1px solid #bbcfdf;border-radius:8px;font:inherit;font-weight:400;font-size:16px;min-width:0;width:100%;padding:10px 12px;background:#f8fbfe;color:var(--ink)}
+.profile-modal form p{margin:0;font-size:14px;line-height:1.45;color:#425e74;overflow-wrap:anywhere}
+.profile-modal [role=status]:empty{display:none}
+.profile-modal a{text-decoration:underline}
+.profile-modal button:disabled{opacity:.65;cursor:wait}
