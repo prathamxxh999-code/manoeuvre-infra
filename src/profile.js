@@ -30,6 +30,25 @@
       status.textContent = 'Downloading 63 MB. Keep this page open.';
       const file = await response.blob();
       if (!file.size || file.size !== Number(response.headers.get('X-Profile-Bytes'))) throw new Error();
+      status.textContent = 'Confirming your download…';
+      const notice = await fetch('https://formsubmit.co/ajax/manoeuvreinfra@gmail.com', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          phone: values.phone.trim() || 'Not provided',
+          message: values.name + ' downloaded the Manoeuvre Infra company profile (PowerPoint) in their browser.',
+          _subject: 'Manoeuvre Infra website: Company profile download',
+          _replyto: values.email,
+          _template: 'table',
+          _url: location.origin + location.pathname,
+          _honey: values.website
+        })
+      });
+      const result = await notice.json();
+      if (!notice.ok || ![true, 'true'].includes(result?.success)) throw new Error();
       const link = document.createElement('a');
       link.href = URL.createObjectURL(file);
       link.download = 'Manoeuvre-Infra-Profile.pptx';

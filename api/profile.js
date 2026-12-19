@@ -19,24 +19,6 @@ export default async function profile(req, res) {
 
   const file = path.join(process.cwd(), 'profile', 'Manoeuvre-Infra-Profile.pptx');
   const {size} = await stat(file);
-  const page = 'https://manoeuvre-infra.vercel.app/';
-  try {
-    const response = await fetch('https://formsubmit.co/ajax/manoeuvreinfra@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json', Referer: page, Origin: new URL(page).origin },
-      body: JSON.stringify({
-        name: name.trim(), email, phone: phone.trim() || 'Not provided',
-        message: name.trim() + ' requested the Manoeuvre Infra company profile (PowerPoint).',
-        _subject: 'Manoeuvre Infra website: Company profile download',
-        _replyto: email, _url: page, _template: 'table'
-      }),
-      signal: AbortSignal.timeout(18000)
-    });
-    const result = await response.json();
-    if (!response.ok || ![true, 'true'].includes(result.success)) return res.status(502).end();
-  } catch {
-    return res.status(502).end();
-  }
   res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.presentationml.presentation');
   res.setHeader('Content-Disposition', 'attachment; filename="Manoeuvre-Infra-Profile.pptx"');
   res.setHeader('X-Profile-Bytes', String(size));

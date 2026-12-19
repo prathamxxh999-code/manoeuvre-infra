@@ -526,8 +526,8 @@ body:has(.profile-modal[open]){overflow:hidden}
 .profile-modal::backdrop{background:#041831aa;backdrop-filter:blur(5px)}
 .profile-close{position:absolute;right:15px;top:15px;border:1px solid #ffffff60;border-radius:50%;color:white;width:38px;height:38px;font:26px/1 Arial;cursor:pointer}
 .profile-head{padding:26px 7%;background:linear-gradient(112deg,#071b32 30%,#12577b);color:white}
-.profile-head .brand-mark,.profile-head .brand-type{display:inline-block;vertical-align:middle}
-.profile-head .brand-type{margin-left:10px}
+.profile-head .brand{display:flex;align-items:center;gap:9px;color:white}
+.profile-head .brand-type{display:flex;flex-direction:column;color:white}.profile-head small{color:#a5e4f7}
 .profile-head h2{font-size:clamp(25px,6vw,36px);margin:24px 0 7px;letter-spacing:-.05em;line-height:1.03}
 .profile-head p{margin:0;color:#bce5f5;font-size:14px}
 .profile-modal form{padding:24px 7%;display:grid;gap:14px}
