@@ -520,7 +520,15 @@ body{font-size:18px}
 .profile-actions{display:flex;flex-wrap:wrap;gap:0 12px}
 .button.profile-open,.profile-modal .button{justify-content:center;padding:12px 23px;cursor:pointer}
 .about-intro .profile-open{margin-top:22px}
-.profile-footer{color:#a5e4f7;margin-top:18px;text-align:left;text-decoration:underline;text-underline-offset:5px;font-size:15px;cursor:pointer}
+.profile-footer{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  max-width:100%;min-height:46px;margin-top:22px;padding:11px 19px;border-radius:30px;
+  border:1px solid #7596ae;background:transparent;color:#f4faff;text-decoration:none;
+  font:600 14px/1.35 'DM Sans',Arial,sans-serif;cursor:pointer;transition:background .2s,border-color .2s
+}
+.profile-footer svg{flex:none;color:#99def5}
+.profile-footer:hover,.profile-footer:focus-visible{background:#173b57;border-color:#99def5}
+.profile-footer:focus-visible{outline:2px solid #99def5;outline-offset:4px}
 body:has(.profile-modal[open]){overflow:hidden}
 .profile-modal{margin:auto;border:0;border-radius:20px;padding:0;width:min(458px,93vw);max-height:92dvh;background:white;color:var(--ink);box-shadow:0 25px 90px #04183155;overscroll-behavior:contain}
 .profile-modal::backdrop{background:#041831aa;backdrop-filter:blur(5px)}
@@ -528,8 +536,7 @@ body:has(.profile-modal[open]){overflow:hidden}
 .profile-head{padding:26px 7%;background:linear-gradient(112deg,#071b32 30%,#12577b);color:white}
 .profile-head .brand{display:flex;align-items:center;gap:9px;color:white}
 .profile-head .brand-type{display:flex;flex-direction:column;color:white}.profile-head small{color:#a5e4f7}
-.profile-head h2{font-size:clamp(25px,6vw,36px);margin:24px 0 7px;letter-spacing:-.05em;line-height:1.03}
-.profile-head p{margin:0;color:#bce5f5;font-size:14px}
+.profile-head h2{font-size:clamp(25px,6vw,36px);margin:24px 0 0;letter-spacing:-.05em;line-height:1.03}
 .profile-modal form{padding:24px 7%;display:grid;gap:14px}
 .profile-modal label{display:grid;gap:5px;font-weight:600;font-size:14px}
 .profile-modal input:not([hidden]){border:1px solid #bbcfdf;border-radius:8px;font:inherit;font-weight:400;font-size:16px;min-width:0;width:100%;padding:10px 12px;background:#f8fbfe;color:var(--ink)}
